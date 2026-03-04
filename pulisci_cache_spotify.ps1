@@ -36,11 +36,14 @@ shell.Run "powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File """ 
 }
 
 # --- PULIZIA ---
-$cachePath = "$env:LOCALAPPDATA\Spotify\Storage"
+$cachePath = "$env:LOCALAPPDATA\Spotify\Data"
 $spotifyExe = "$env:APPDATA\Spotify\Spotify.exe"
 $sogliaGB = 5
 
-if (-not (Test-Path $cachePath)) { exit }
+if (-not (Test-Path $cachePath)) {
+    $cachePath = "$env:LOCALAPPDATA\Spotify\Storage"
+    if (-not (Test-Path $cachePath)) { exit }
+}
 
 $size = (Get-ChildItem $cachePath -Recurse -ErrorAction SilentlyContinue | 
          Measure-Object -Property Length -Sum).Sum / 1GB
